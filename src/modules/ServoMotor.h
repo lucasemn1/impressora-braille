@@ -4,23 +4,24 @@
 
 #ifndef UNTITLED1_SERVOMOTOR_H
 #define UNTITLED1_SERVOMOTOR_H
-#include "enums/MotorState.h"
+
+#include <cstdint>
+#include <ESP32Servo.h>
+#include "enums/Pin.h"
 
 class ServoMotor {
 public:
-    int enPin;
-    int pin1;
-    int pin2;
-    MotorState state;
-
-    ServoMotor(int enPin, int pin1, int pin2);
+    explicit ServoMotor(Pin signalPin);
 
     void setup();
 
-    void go(MotorState state);
+    void punch();
 
-    void stop();
+    void rest();
+
+private:
+    uint8_t signalPin;
+    Servo servo;
 };
-
 
 #endif //UNTITLED1_SERVOMOTOR_H

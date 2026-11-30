@@ -3,21 +3,25 @@
 //
 
 #include "ServoMotor.h"
-#include <esp32-hal-gpio.h>
+#include <Arduino.h>
+#include "config/PrinterConfig.h"
 
-ServoMotor::ServoMotor(int enPin, int pin1, int pin2)
-    : enPin(enPin), pin1(pin1), pin2(pin2) {}
+ServoMotor::ServoMotor(Pin signalPin) : signalPin(gpio(signalPin)) {}
 
 void ServoMotor::setup() {
-    pinMode(enPin, OUTPUT);
-    pinMode(pin1, OUTPUT);
-    pinMode(pin2, OUTPUT);
+    ESP32PWM::allocateTimer(0);
+    servo.setPeriodHertz(50);
+    servo.attach(signalPin, PrinterConfig::SERVO_MIN_PULSE_US, PrinterConfig::SERVO_MAX_PULSE_US);
+    rest();
 }
 
-void ServoMotor::go(MotorState newState) {
-    state = newState;
+void ServoMotor::punch() {
+    servo.write(PrinterConfig::SERVO_PUNCH_ANGLE);
+    delay(PrinterConfig::SERVO_PUNCH_MS);
+    servo.write(PrinterConfig::SERVO_REST_ANGLE);
+    delay(PrinterConfig::SERVO_RELEASE_MS);
 }
 
-void ServoMotor::stop() {
-    state = STOP;
+void ServoMotor::rest() {
+    servo.write(PrinterConfig::SERVO_REST_ANGLE);
 }

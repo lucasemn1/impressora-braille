@@ -10,8 +10,9 @@
               <option name="provider" value="claude" />
               <option name="sessionId" value="19118e76-9dad-47ce-bd8e-0bea18c5a6a8" />
               <option name="cwd" value="$PROJECT_DIR$" />
-              <option name="model" value="claude-sonnet-5[1m]" />
+              <option name="model" value="claude-opus-5[1m]" />
               <option name="permissionMode" value="default" />
+              <option name="reasoningEffort" value="xhigh" />
               <option name="claudeSupplierId" value="__cli_login__" />
               <option name="codexSupplierId" value="__session_supplier_unavailable__" />
               <option name="ompApprovalMode" value="" />
