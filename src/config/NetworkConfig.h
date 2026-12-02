@@ -8,14 +8,23 @@
 #include <cstdint>
 #include <cstddef>
 
+#ifndef WIFI_SSID
+#define WIFI_SSID ""
+#endif
+
+#ifndef WIFI_PASSWORD
+#define WIFI_PASSWORD ""
+#endif
+
 namespace NetworkConfig {
-    constexpr bool USE_ACCESS_POINT = true;
+    constexpr char STA_SSID[] = WIFI_SSID;
+    constexpr char STA_PASSWORD[] = WIFI_PASSWORD;
+
+    constexpr bool USE_ACCESS_POINT = sizeof(STA_SSID) <= 1;
 
     constexpr char AP_SSID[] = "ImpressoraBraille";
     constexpr char AP_PASSWORD[] = "braille123";
 
-    constexpr char STA_SSID[] = "";
-    constexpr char STA_PASSWORD[] = "";
     constexpr uint32_t STA_TIMEOUT_MS = 20000;
 
     constexpr uint16_t HTTP_PORT = 80;

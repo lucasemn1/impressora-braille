@@ -56,7 +56,21 @@ static void startNetwork() {
     }
 }
 
+static void listFiles(File dir) {
+    for (File entry = dir.openNextFile(); entry; entry = dir.openNextFile()) {
+        if (entry.isDirectory()) {
+            listFiles(entry);
+        } else {
+            Serial.printf("  %s (%u bytes)\n", entry.path(), entry.size());
+        }
+    }
+}
+
 static void printTask(void *) {
+    // Calibra aqui, e nao no setup(), para o editor ja estar no ar enquanto o
+    // carrinho varre a fita.
+    printer.calibrate();
+
     for (;;) {
         printer.processPendingJob();
         delay(50);
@@ -71,6 +85,10 @@ void setup() {
 
     if (!LittleFS.begin(true)) {
         Serial.println("LittleFS indisponivel; a API continua funcionando");
+    } else {
+        Serial.println("Arquivos no LittleFS:");
+        File root = LittleFS.open("/");
+        listFiles(root);
     }
 
     startNetwork();
@@ -78,6 +96,8 @@ void setup() {
 
     xTaskCreatePinnedToCore(printTask, "print", 4096, nullptr, 1, nullptr, 1);
 
+    Serial.printf("Pinos: servo=%u encX=%u encY=%u\n",
+                  gpio(Pin::SERVO), gpio(Pin::X_ENCODER), gpio(Pin::Y_ENCODER));
     Serial.printf("Pronta. %u celulas por linha.\n", PrinterConfig::CELLS_PER_LINE);
 }
 

@@ -17,7 +17,11 @@ public:
 
     void punch();
 
+    void punchWith(uint8_t angle, uint16_t holdMs);
+
     void rest();
+
+    void moveTo(uint8_t angle);
 
 private:
     uint8_t signalPin;

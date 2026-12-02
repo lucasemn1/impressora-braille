@@ -1,3 +1,5 @@
 .pio
 
 /editor-braille
+/data
+.env

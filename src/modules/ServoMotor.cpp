@@ -16,12 +16,20 @@ void ServoMotor::setup() {
 }
 
 void ServoMotor::punch() {
-    servo.write(PrinterConfig::SERVO_PUNCH_ANGLE);
-    delay(PrinterConfig::SERVO_PUNCH_MS);
-    servo.write(PrinterConfig::SERVO_REST_ANGLE);
+    punchWith(PrinterConfig::SERVO_PUNCH_ANGLE, PrinterConfig::SERVO_PUNCH_MS);
+}
+
+void ServoMotor::punchWith(uint8_t angle, uint16_t holdMs) {
+    servo.write(angle);
+    delay(holdMs);
+    servo.write(PrinterConfig::SERVO_RELEASE_ANGLE);
     delay(PrinterConfig::SERVO_RELEASE_MS);
 }
 
 void ServoMotor::rest() {
     servo.write(PrinterConfig::SERVO_REST_ANGLE);
+}
+
+void ServoMotor::moveTo(uint8_t angle) {
+    servo.write(angle);
 }

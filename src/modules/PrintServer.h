@@ -24,11 +24,15 @@ private:
 
     void handleStatus();
 
-    void handleStaticFile();
+    void handleServo();
+
+    void handleMotor();
+
+    void handlePunch();
+
+    void handleNotFound();
 
     void sendJson(int code, bool ok, const char *messageText);
-
-    static String contentTypeOf(const String &path);
 };
 
 #endif //UNTITLED1_PRINTSERVER_H

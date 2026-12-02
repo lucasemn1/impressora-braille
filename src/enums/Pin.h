@@ -16,10 +16,10 @@ enum class Pin : uint8_t {
     Y_MOTOR_IN3 = 21,
     Y_MOTOR_IN4 = 22,
 
-    X_ENCODER = 33,
+    X_ENCODER = 32,
     Y_ENCODER = 35,
 
-    SERVO = 32,
+    SERVO = 33,
 };
 
 inline uint8_t gpio(Pin pin) {
